@@ -1,0 +1,347 @@
+:root {
+  --bg: #f7f4eb;
+  --ink: #1a1b27;
+  --muted: #4a4f63;
+  --card: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(26, 27, 39, 0.12);
+  --accent: #ff6b35;
+  --accent-2: #1b998b;
+  --danger: #c9283e;
+  --shadow: 0 18px 40px rgba(12, 12, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #fff5df 0%, var(--bg) 40%, #efe9dc 100%);
+  padding: 2.2rem 1rem 4rem;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+.orb-a {
+  width: 240px;
+  height: 240px;
+  top: -70px;
+  right: -60px;
+  background: #ffc072;
+}
+
+.orb-b {
+  width: 260px;
+  height: 260px;
+  left: -80px;
+  bottom: -70px;
+  background: #79d8cc;
+}
+
+.app-shell {
+  max-width: 940px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 0.4rem;
+  animation: rise 400ms ease both;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0;
+}
+
+h1 {
+  margin: 0.2rem 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.9rem);
+}
+
+.sub {
+  margin: 0 auto;
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 1rem;
+  animation: rise 500ms ease both;
+}
+
+.reminder-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.field-row {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 0.68rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid rgba(27, 153, 139, 0.45);
+  outline-offset: 1px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.72rem 0.95rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b35, #f73d6b);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #ecf5f3;
+  color: #174942;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.pill {
+  font-size: 0.83rem;
+  color: #204947;
+  background: #d9f2ee;
+  border: 1px solid rgba(32, 73, 71, 0.2);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+}
+
+.reminder-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reminder-item {
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  padding: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.reminder-meta {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.reminder-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reminder-time,
+.reminder-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.icon-btn {
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.icon-btn.complete {
+  color: #0a6a5e;
+}
+
+.icon-btn.delete {
+  color: var(--danger);
+}
+
+.reminder-item.done {
+  opacity: 0.66;
+}
+
+.reminder-item.done .reminder-title {
+  text-decoration: line-through;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 1rem;
+  border: 1px dashed var(--stroke);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.alarm-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 31, 0.56);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.alarm-card {
+  width: min(460px, 96vw);
+  background: #fffaf2;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: pop 160ms ease-out both;
+}
+
+.alarm-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #c4512d;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#alarm-title {
+  margin: 0.4rem 0 0.25rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+#alarm-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.alarm-actions {
+  margin-top: 1rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding-top: 1.3rem;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .reminder-item {
+    flex-direction: column;
+  }
+
+  .reminder-actions {
+    justify-content: flex-end;
+  }
+}
